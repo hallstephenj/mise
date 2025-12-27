@@ -329,6 +329,48 @@
     .status-out { background: var(--oat); color: var(--slate-muted); }
 
     /* ========================================
+       Sort Dropdown
+       ======================================== */
+    .sort-container {
+      margin-bottom: var(--space-lg);
+    }
+
+    .sort-select {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--slate);
+      background-color: var(--cream);
+      border: 1px solid var(--oat-dark);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5259' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right var(--space-md) center;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .sort-select:hover {
+      border-color: var(--sage-light);
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(139, 154, 109, 0.2);
+    }
+
+    .sort-helper {
+      display: block;
+      margin-top: var(--space-xs);
+      font-size: 0.75rem;
+      color: var(--slate-muted);
+      font-style: italic;
+    }
+
+    /* ========================================
        Recipe Cards
        ======================================== */
     .recipe-card {
@@ -1188,7 +1230,26 @@
         <div class="section-header">
           <h2>The Chef</h2>
         </div>
-        <p class="body-small mb-0" style="margin-bottom: var(--space-lg);">Recipes ranked by what you have on hand.</p>
+        <p class="body-small" style="margin-bottom: var(--space-md);">Recipes ranked by what you have on hand.</p>
+
+        <!-- Sort Dropdown -->
+        <div class="sort-container">
+          <select id="recipe-sort" class="sort-select" onchange="handleSortChange()">
+            <option value="COVERAGE_DESC">Best Match</option>
+            <option value="TIME_ASC">Fastest to Make</option>
+            <option value="INGREDIENT_COUNT_ASC">Fewest Ingredients</option>
+            <option value="EFFORT_ASC">Least Brain Power</option>
+            <option value="KID_APPROVAL_DESC">Most Kid-Approved</option>
+            <option value="POPULARITY_DESC">Most Loved</option>
+            <option value="BUDGET_ASC">Cheapest First</option>
+            <option value="HEALTH_DESC">Healthiest First</option>
+            <option value="LEFTOVERS_DESC">Best for Leftovers</option>
+            <option value="MESS_ASC">Least Messy</option>
+            <option value="CHAOS_RANDOM">Surprise Me</option>
+          </select>
+          <span class="sort-helper" id="sort-helper"></span>
+        </div>
+
         <div id="recipe-list">
           <div class="loading"><div class="spinner"></div></div>
         </div>
@@ -1569,25 +1630,98 @@
     });
 
     // ============================================
-    // Recipes
+    // Recipes with Sort
     // ============================================
-    async function loadRecipes() {
-      const recipes = await api('/recipes/suggestions');
+    const SORT_HELPERS = {
+      'COVERAGE_DESC': 'ranked by ingredient availability',
+      'TIME_ASC': 'because it\'s already 6:00 PM',
+      'INGREDIENT_COUNT_ASC': 'the fewer the better',
+      'EFFORT_ASC': 'minimal thinking required',
+      'KID_APPROVAL_DESC': 'reduces dinner negotiations',
+      'POPULARITY_DESC': 'crowd-tested sanity',
+      'BUDGET_ASC': 'end of month mode',
+      'HEALTH_DESC': 'because we tried today',
+      'LEFTOVERS_DESC': 'feed tomorrow-you too',
+      'MESS_ASC': 'protect your sink',
+      'CHAOS_RANDOM': 'let fate cook dinner'
+    };
+
+    let currentRecipes = [];
+
+    function sortRecipes(recipes, sortBy) {
+      const sorted = [...recipes];
+
+      switch (sortBy) {
+        case 'COVERAGE_DESC':
+          // Default: favorites first, then by coverage
+          return sorted.sort((a, b) => {
+            const aFavBonus = a.favorited && a.coverage_score >= 50 ? 1000 : 0;
+            const bFavBonus = b.favorited && b.coverage_score >= 50 ? 1000 : 0;
+            return (b.coverage_score + bFavBonus) - (a.coverage_score + aFavBonus);
+          });
+
+        case 'TIME_ASC':
+          return sorted.sort((a, b) => (a.total_time || 999) - (b.total_time || 999));
+
+        case 'INGREDIENT_COUNT_ASC':
+          return sorted.sort((a, b) => (a.ingredients?.length || 0) - (b.ingredients?.length || 0));
+
+        case 'EFFORT_ASC':
+          return sorted.sort((a, b) => (a.effort_level || 3) - (b.effort_level || 3));
+
+        case 'KID_APPROVAL_DESC':
+          return sorted.sort((a, b) => (b.kid_score || 3) - (a.kid_score || 3));
+
+        case 'POPULARITY_DESC':
+          return sorted.sort((a, b) => (b.popularity || 3) - (a.popularity || 3));
+
+        case 'BUDGET_ASC':
+          return sorted.sort((a, b) => (a.cost_score || 3) - (b.cost_score || 3));
+
+        case 'HEALTH_DESC':
+          return sorted.sort((a, b) => (b.health_score || 3) - (a.health_score || 3));
+
+        case 'LEFTOVERS_DESC':
+          return sorted.sort((a, b) => (b.leftover_score || 3) - (a.leftover_score || 3));
+
+        case 'MESS_ASC':
+          return sorted.sort((a, b) => (a.mess_level || 3) - (b.mess_level || 3));
+
+        case 'CHAOS_RANDOM':
+          // Fisher-Yates shuffle
+          for (let i = sorted.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [sorted[i], sorted[j]] = [sorted[j], sorted[i]];
+          }
+          return sorted;
+
+        default:
+          return sorted;
+      }
+    }
+
+    function handleSortChange() {
+      const sortBy = document.getElementById('recipe-sort').value;
+      document.getElementById('sort-helper').textContent = SORT_HELPERS[sortBy] || '';
+      renderRecipeList(sortRecipes(currentRecipes, sortBy));
+    }
+
+    function renderRecipeList(recipes) {
       const container = document.getElementById('recipe-list');
 
-      if (recipes.length === 0) {
+      // Filter to show recipes with >50% coverage
+      const filteredRecipes = recipes.filter(r => r.coverage_score >= 50);
+
+      if (filteredRecipes.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
-            <div class="empty-state-icon">📖</div>
-            <div class="empty-state-title">No recipes yet</div>
-            <p class="body-small">Recipes will appear here</p>
+            <div class="empty-state-icon">🥗</div>
+            <div class="empty-state-title">Low on ingredients</div>
+            <p class="body-small">Add more items to your larder to see recipe suggestions</p>
           </div>
         `;
         return;
       }
-
-      // Filter to show recipes with >50% coverage
-      const filteredRecipes = recipes.filter(r => r.coverage_score >= 50);
 
       container.innerHTML = filteredRecipes.map(r => `
         <div class="recipe-card" onclick="showRecipeDetail(${r.id})">
@@ -1617,16 +1751,27 @@
           </div>
         </div>
       `).join('');
+    }
 
-      if (filteredRecipes.length === 0) {
+    async function loadRecipes() {
+      const recipes = await api('/recipes/suggestions');
+      const container = document.getElementById('recipe-list');
+
+      if (recipes.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
-            <div class="empty-state-icon">🥗</div>
-            <div class="empty-state-title">Low on ingredients</div>
-            <p class="body-small">Add more items to your larder to see recipe suggestions</p>
+            <div class="empty-state-icon">📖</div>
+            <div class="empty-state-title">No recipes yet</div>
+            <p class="body-small">Recipes will appear here</p>
           </div>
         `;
+        return;
       }
+
+      currentRecipes = recipes;
+      const sortBy = document.getElementById('recipe-sort').value;
+      document.getElementById('sort-helper').textContent = SORT_HELPERS[sortBy] || '';
+      renderRecipeList(sortRecipes(recipes, sortBy));
     }
 
     async function toggleFavorite(id) {

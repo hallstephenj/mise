@@ -22,6 +22,25 @@ try {
   // Column already exists
 }
 
+// Migration: Add rating columns
+const ratingColumns = [
+  'effort_level INTEGER DEFAULT 3',
+  'kid_score INTEGER DEFAULT 3',
+  'health_score INTEGER DEFAULT 3',
+  'cost_score INTEGER DEFAULT 3',
+  'leftover_score INTEGER DEFAULT 3',
+  'mess_level INTEGER DEFAULT 3',
+  'popularity INTEGER DEFAULT 3'
+];
+
+for (const col of ratingColumns) {
+  try {
+    db.exec(`ALTER TABLE recipes ADD COLUMN ${col}`);
+  } catch (e) {
+    // Column already exists
+  }
+}
+
 // ============================================
 // Category Functions
 // ============================================
@@ -156,8 +175,8 @@ export function getRecipeById(id) {
 
 export function createRecipe(data) {
   const stmt = db.prepare(`
-    INSERT INTO recipes (title, description, servings, prep_time, cook_time, total_time, thaw_required, instructions, image_url, source, tags)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO recipes (title, description, servings, prep_time, cook_time, total_time, thaw_required, instructions, image_url, source, tags, effort_level, kid_score, health_score, cost_score, leftover_score, mess_level, popularity)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
   const result = stmt.run(
     data.title,
@@ -170,7 +189,14 @@ export function createRecipe(data) {
     JSON.stringify(data.instructions || []),
     data.image_url || null,
     data.source || null,
-    JSON.stringify(data.tags || [])
+    JSON.stringify(data.tags || []),
+    data.effort_level || 3,
+    data.kid_score || 3,
+    data.health_score || 3,
+    data.cost_score || 3,
+    data.leftover_score || 3,
+    data.mess_level || 3,
+    data.popularity || 3
   );
 
   const recipeId = result.lastInsertRowid;

@@ -41,6 +41,14 @@ CREATE TABLE IF NOT EXISTS recipes (
   source TEXT,
   tags TEXT, -- JSON array
   favorited INTEGER DEFAULT 0,
+  -- Rating scores (1-5 scale)
+  effort_level INTEGER DEFAULT 3, -- 1=easy, 5=complex
+  kid_score INTEGER DEFAULT 3, -- 1=kids hate it, 5=kids love it
+  health_score INTEGER DEFAULT 3, -- 1=indulgent, 5=very healthy
+  cost_score INTEGER DEFAULT 3, -- 1=cheap, 5=expensive
+  leftover_score INTEGER DEFAULT 3, -- 1=bad leftovers, 5=great leftovers
+  mess_level INTEGER DEFAULT 3, -- 1=minimal mess, 5=disaster kitchen
+  popularity INTEGER DEFAULT 3, -- 1=niche, 5=crowd pleaser
   created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 

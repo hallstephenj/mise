@@ -1590,6 +1590,125 @@ const recipes = [
   }
 ];
 
+// ============================================
+// Recipe Ratings Map
+// effort_level: 1=easy, 5=complex
+// kid_score: 1=kids hate it, 5=kids love it
+// health_score: 1=indulgent, 5=very healthy
+// cost_score: 1=cheap, 5=expensive
+// leftover_score: 1=bad leftovers, 5=great leftovers
+// mess_level: 1=minimal mess, 5=disaster kitchen
+// popularity: 1=niche, 5=crowd pleaser
+// ============================================
+const recipeRatings = {
+  // Pasta dishes - generally kid-friendly, moderate effort
+  'Classic Pasta Carbonara': { effort_level: 3, kid_score: 4, health_score: 2, cost_score: 2, leftover_score: 3, mess_level: 2, popularity: 5 },
+  'Pasta Aglio e Olio': { effort_level: 1, kid_score: 3, health_score: 3, cost_score: 1, leftover_score: 3, mess_level: 1, popularity: 4 },
+  'Creamy Tomato Pasta': { effort_level: 2, kid_score: 5, health_score: 3, cost_score: 1, leftover_score: 4, mess_level: 2, popularity: 5 },
+  'Spinach Parmesan Pasta': { effort_level: 1, kid_score: 3, health_score: 4, cost_score: 2, leftover_score: 3, mess_level: 1, popularity: 4 },
+  'Bacon Tomato Pasta': { effort_level: 2, kid_score: 5, health_score: 2, cost_score: 2, leftover_score: 3, mess_level: 2, popularity: 5 },
+
+  // Chicken dishes - high protein, family favorites
+  'Chicken Stir Fry': { effort_level: 2, kid_score: 4, health_score: 5, cost_score: 2, leftover_score: 4, mess_level: 2, popularity: 5 },
+  'Lemon Garlic Chicken': { effort_level: 2, kid_score: 3, health_score: 4, cost_score: 3, leftover_score: 4, mess_level: 2, popularity: 4 },
+  'Chicken and Rice': { effort_level: 2, kid_score: 5, health_score: 4, cost_score: 2, leftover_score: 5, mess_level: 1, popularity: 5 },
+  'Chicken Fajitas': { effort_level: 2, kid_score: 5, health_score: 4, cost_score: 3, leftover_score: 3, mess_level: 3, popularity: 5 },
+  'Creamy Chicken Spinach': { effort_level: 3, kid_score: 3, health_score: 3, cost_score: 3, leftover_score: 4, mess_level: 2, popularity: 4 },
+
+  // Egg dishes - quick and easy
+  'Shakshuka': { effort_level: 2, kid_score: 2, health_score: 4, cost_score: 1, leftover_score: 2, mess_level: 2, popularity: 3 },
+  'Classic Scrambled Eggs': { effort_level: 1, kid_score: 5, health_score: 4, cost_score: 1, leftover_score: 1, mess_level: 1, popularity: 5 },
+  'Cheese Omelette': { effort_level: 1, kid_score: 5, health_score: 3, cost_score: 1, leftover_score: 1, mess_level: 1, popularity: 5 },
+  'Breakfast Burrito': { effort_level: 2, kid_score: 5, health_score: 3, cost_score: 2, leftover_score: 3, mess_level: 2, popularity: 5 },
+  'Egg Fried Rice': { effort_level: 2, kid_score: 5, health_score: 3, cost_score: 1, leftover_score: 4, mess_level: 2, popularity: 5 },
+
+  // Mexican/Tex-Mex - crowd pleasers
+  'Quesadillas': { effort_level: 1, kid_score: 5, health_score: 2, cost_score: 1, leftover_score: 2, mess_level: 1, popularity: 5 },
+  'Black Bean Tacos': { effort_level: 1, kid_score: 4, health_score: 4, cost_score: 1, leftover_score: 3, mess_level: 2, popularity: 4 },
+  'Beef Tacos': { effort_level: 2, kid_score: 5, health_score: 3, cost_score: 2, leftover_score: 3, mess_level: 3, popularity: 5 },
+  'Burrito Bowl': { effort_level: 2, kid_score: 4, health_score: 4, cost_score: 2, leftover_score: 4, mess_level: 1, popularity: 5 },
+
+  // Soups - great leftovers
+  'Simple Tomato Soup': { effort_level: 2, kid_score: 4, health_score: 4, cost_score: 1, leftover_score: 5, mess_level: 2, popularity: 4 },
+  'Chicken Soup': { effort_level: 2, kid_score: 5, health_score: 5, cost_score: 2, leftover_score: 5, mess_level: 2, popularity: 5 },
+  'Black Bean Soup': { effort_level: 2, kid_score: 3, health_score: 5, cost_score: 1, leftover_score: 5, mess_level: 1, popularity: 3 },
+  'Vegetable Soup': { effort_level: 2, kid_score: 3, health_score: 5, cost_score: 1, leftover_score: 5, mess_level: 2, popularity: 4 },
+
+  // Rice dishes
+  'Fried Rice': { effort_level: 2, kid_score: 5, health_score: 3, cost_score: 1, leftover_score: 4, mess_level: 2, popularity: 5 },
+  'Spanish Rice': { effort_level: 2, kid_score: 4, health_score: 3, cost_score: 1, leftover_score: 4, mess_level: 1, popularity: 4 },
+  'Garlic Butter Rice': { effort_level: 1, kid_score: 4, health_score: 3, cost_score: 1, leftover_score: 4, mess_level: 1, popularity: 4 },
+
+  // Beef dishes
+  'Beef Stir Fry': { effort_level: 2, kid_score: 4, health_score: 4, cost_score: 3, leftover_score: 4, mess_level: 2, popularity: 5 },
+  'Spaghetti Bolognese': { effort_level: 3, kid_score: 5, health_score: 3, cost_score: 2, leftover_score: 5, mess_level: 3, popularity: 5 },
+  'Beef and Broccoli': { effort_level: 2, kid_score: 3, health_score: 4, cost_score: 3, leftover_score: 4, mess_level: 2, popularity: 4 },
+
+  // Sandwiches & bread
+  'Grilled Cheese': { effort_level: 1, kid_score: 5, health_score: 2, cost_score: 1, leftover_score: 1, mess_level: 1, popularity: 5 },
+  'BLT Sandwich': { effort_level: 1, kid_score: 4, health_score: 3, cost_score: 2, leftover_score: 1, mess_level: 1, popularity: 5 },
+  'Egg Sandwich': { effort_level: 1, kid_score: 5, health_score: 3, cost_score: 1, leftover_score: 1, mess_level: 1, popularity: 5 },
+  'Garlic Bread': { effort_level: 1, kid_score: 5, health_score: 2, cost_score: 1, leftover_score: 2, mess_level: 1, popularity: 5 },
+
+  // Vegetable sides
+  'Sautéed Spinach': { effort_level: 1, kid_score: 2, health_score: 5, cost_score: 1, leftover_score: 2, mess_level: 1, popularity: 3 },
+  'Roasted Carrots': { effort_level: 1, kid_score: 3, health_score: 5, cost_score: 1, leftover_score: 3, mess_level: 1, popularity: 4 },
+  'Bell Pepper Sauté': { effort_level: 1, kid_score: 3, health_score: 5, cost_score: 1, leftover_score: 2, mess_level: 1, popularity: 3 },
+
+  // Breakfast extras
+  'Yogurt Parfait': { effort_level: 1, kid_score: 5, health_score: 5, cost_score: 2, leftover_score: 1, mess_level: 1, popularity: 4 },
+  'Smoothie Bowl': { effort_level: 1, kid_score: 5, health_score: 5, cost_score: 2, leftover_score: 1, mess_level: 2, popularity: 4 },
+  'French Toast': { effort_level: 2, kid_score: 5, health_score: 2, cost_score: 1, leftover_score: 2, mess_level: 2, popularity: 5 },
+  'Pancakes': { effort_level: 2, kid_score: 5, health_score: 2, cost_score: 1, leftover_score: 2, mess_level: 3, popularity: 5 },
+
+  // Seafood - higher effort/cost
+  'Garlic Butter Shrimp': { effort_level: 2, kid_score: 3, health_score: 4, cost_score: 4, leftover_score: 2, mess_level: 2, popularity: 4 },
+  'Salmon with Lemon Dill': { effort_level: 2, kid_score: 2, health_score: 5, cost_score: 5, leftover_score: 3, mess_level: 2, popularity: 4 },
+  'Shrimp Scampi Pasta': { effort_level: 3, kid_score: 3, health_score: 3, cost_score: 4, leftover_score: 2, mess_level: 2, popularity: 4 },
+  'Fish Tacos': { effort_level: 3, kid_score: 3, health_score: 4, cost_score: 4, leftover_score: 2, mess_level: 3, popularity: 4 },
+  'Tuna Salad Sandwich': { effort_level: 1, kid_score: 3, health_score: 4, cost_score: 2, leftover_score: 2, mess_level: 1, popularity: 4 },
+
+  // Fresh herb dishes
+  'Caprese Salad': { effort_level: 1, kid_score: 2, health_score: 4, cost_score: 3, leftover_score: 1, mess_level: 1, popularity: 4 },
+  'Chimichurri Steak': { effort_level: 3, kid_score: 2, health_score: 3, cost_score: 5, leftover_score: 3, mess_level: 3, popularity: 4 },
+  'Pesto Pasta': { effort_level: 2, kid_score: 3, health_score: 3, cost_score: 3, leftover_score: 4, mess_level: 2, popularity: 4 },
+
+  // Cream-based dishes
+  'Creamy Mushroom Pasta': { effort_level: 2, kid_score: 3, health_score: 2, cost_score: 3, leftover_score: 3, mess_level: 2, popularity: 4 },
+  'Fettuccine Alfredo': { effort_level: 2, kid_score: 5, health_score: 1, cost_score: 2, leftover_score: 3, mess_level: 2, popularity: 5 },
+  'Beef Stroganoff': { effort_level: 3, kid_score: 3, health_score: 2, cost_score: 4, leftover_score: 4, mess_level: 3, popularity: 4 },
+
+  // Asian dishes
+  'Pad Thai': { effort_level: 4, kid_score: 3, health_score: 3, cost_score: 3, leftover_score: 2, mess_level: 3, popularity: 4 },
+  'Thai Green Curry': { effort_level: 3, kid_score: 2, health_score: 4, cost_score: 3, leftover_score: 4, mess_level: 2, popularity: 4 },
+  'Teriyaki Chicken': { effort_level: 2, kid_score: 5, health_score: 3, cost_score: 2, leftover_score: 4, mess_level: 2, popularity: 5 },
+  'Tofu Stir Fry': { effort_level: 2, kid_score: 2, health_score: 5, cost_score: 2, leftover_score: 3, mess_level: 2, popularity: 3 },
+
+  // Mediterranean/Middle Eastern
+  'Greek Salad': { effort_level: 1, kid_score: 2, health_score: 5, cost_score: 3, leftover_score: 2, mess_level: 1, popularity: 4 },
+  'Hummus': { effort_level: 2, kid_score: 3, health_score: 5, cost_score: 1, leftover_score: 5, mess_level: 2, popularity: 4 },
+  'Lamb Gyros': { effort_level: 3, kid_score: 3, health_score: 3, cost_score: 4, leftover_score: 3, mess_level: 3, popularity: 4 },
+
+  // Vegetable-forward
+  'Mushroom Risotto': { effort_level: 4, kid_score: 2, health_score: 3, cost_score: 3, leftover_score: 3, mess_level: 2, popularity: 4 },
+  'Broccoli Cheddar Soup': { effort_level: 2, kid_score: 4, health_score: 3, cost_score: 2, leftover_score: 5, mess_level: 2, popularity: 5 },
+  'Stuffed Bell Peppers': { effort_level: 3, kid_score: 3, health_score: 4, cost_score: 2, leftover_score: 4, mess_level: 2, popularity: 4 },
+  'Zucchini Noodles with Pesto': { effort_level: 2, kid_score: 2, health_score: 5, cost_score: 3, leftover_score: 2, mess_level: 2, popularity: 3 },
+  'Cauliflower Fried Rice': { effort_level: 2, kid_score: 3, health_score: 5, cost_score: 2, leftover_score: 3, mess_level: 2, popularity: 3 },
+
+  // Avocado
+  'Avocado Toast': { effort_level: 1, kid_score: 3, health_score: 5, cost_score: 3, leftover_score: 1, mess_level: 1, popularity: 4 },
+  'Guacamole': { effort_level: 1, kid_score: 4, health_score: 5, cost_score: 3, leftover_score: 1, mess_level: 1, popularity: 5 },
+};
+
+// Apply ratings to recipes
+for (const recipe of recipes) {
+  const ratings = recipeRatings[recipe.title];
+  if (ratings) {
+    Object.assign(recipe, ratings);
+  }
+}
+
 console.log('\nAdding recipes...');
 for (const recipe of recipes) {
   createRecipe(recipe);
