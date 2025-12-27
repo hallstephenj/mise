@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Mise — Digital Sanctuary</title>
+  <meta name="description" content="AI-driven culinary management. Cognitive offloading for the modern kitchen.">
+  <meta name="theme-color" content="#f5f3ef">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Avenir+Next:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================================
+       Design Tokens — Organic Luxury
+       ======================================== */
+    :root {
+      /* Colors */
+      --oat: #f5f3ef;
+      --oat-dark: #ebe7e0;
+      --cream: #fdfcfa;
+      --slate: #2d3436;
+      --slate-light: #4a5259;
+      --slate-muted: #7a8288;
+      --sage: #8b9a6d;
+      --sage-light: #a8b58e;
+      --terracotta: #c67b5c;
+      --terracotta-light: #d99a7f;
+      --warm-white: #faf9f7;
+
+      /* Typography */
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Spacing */
+      --space-xs: 0.5rem;
+      --space-sm: 0.75rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+
+      /* Transitions */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+      /* Radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    /* ========================================
+       Reset & Base
+       ======================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--slate);
+      background-color: var(--oat);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Paper-like scroll physics simulation via CSS */
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    /* ========================================
+       Typography
+       ======================================== */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--slate);
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+    h3 { font-size: clamp(1.25rem, 3vw, 1.5rem); }
+    h4 { font-size: 1.125rem; }
+
+    .display-text {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+    }
+
+    .body-small {
+      font-size: 0.875rem;
+      color: var(--slate-light);
+    }
+
+    /* ========================================
+       Layout
+       ======================================== */
+    .app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view {
+      display: none;
+      flex: 1;
+      padding: var(--space-lg);
+      padding-bottom: calc(var(--space-3xl) + 80px);
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+      animation: fadeIn 0.4s var(--ease-out);
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: var(--space-md);
+    }
+
+    /* ========================================
+       Header
+       ======================================== */
+    .app-header {
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+      text-align: center;
+    }
+
+    .app-header h1 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .app-header .tagline {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-style: italic;
+      color: var(--slate-muted);
+      margin-top: var(--space-xs);
+    }
+
+    /* ========================================
+       Cards
+       ======================================== */
+    .card {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    .card-subtitle {
+      font-size: 0.8125rem;
+      color: var(--slate-muted);
+      margin-top: 2px;
+    }
+
+    /* ========================================
+       Stats Cards (Dashboard)
+       ======================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .stat-card {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 400;
+      color: var(--slate);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      margin-top: var(--space-xs);
+    }
+
+    .stat-card.alert .stat-value {
+      color: var(--terracotta);
+    }
+
+    .stat-card.success .stat-value {
+      color: var(--sage);
+    }
+
+    /* ========================================
+       Ingredient Items
+       ======================================== */
+    .ingredient-list {
+      list-style: none;
+    }
+
+    .ingredient-item {
+      display: flex;
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-xs);
+      transition: transform 0.15s var(--ease-out);
+    }
+
+    .ingredient-item:active {
+      transform: scale(0.98);
+    }
+
+    .ingredient-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--oat);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-right: var(--space-md);
+      flex-shrink: 0;
+    }
+
+    .ingredient-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ingredient-name {
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    .ingredient-meta {
+      font-size: 0.8125rem;
+      color: var(--slate-muted);
+    }
+
+    .ingredient-status {
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .status-fresh { background: rgba(139, 154, 109, 0.15); color: var(--sage); }
+    .status-use_soon { background: rgba(198, 123, 92, 0.15); color: var(--terracotta); }
+    .status-expired { background: rgba(198, 92, 92, 0.15); color: #c65c5c; }
+    .status-out { background: var(--oat); color: var(--slate-muted); }
+
+    /* ========================================
+       Recipe Cards
+       ======================================== */
+    .recipe-card {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+      cursor: pointer;
+      transition: transform 0.15s var(--ease-out);
+    }
+
+    .recipe-card:active {
+      transform: scale(0.98);
+    }
+
+    .recipe-title {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+
+    .recipe-description {
+      font-size: 0.875rem;
+      color: var(--slate-light);
+      margin-bottom: var(--space-md);
+    }
+
+    .recipe-meta {
+      display: flex;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--slate-muted);
+    }
+
+    .recipe-coverage {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--oat);
+    }
+
+    .coverage-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--oat);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .coverage-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 2px;
+      transition: width 0.3s var(--ease-out);
+    }
+
+    .coverage-fill.low { background: var(--terracotta); }
+    .coverage-fill.medium { background: #d4a76a; }
+
+    .coverage-text {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-muted);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* ========================================
+       Tags
+       ======================================== */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag {
+      padding: 4px 10px;
+      background: var(--oat);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: var(--slate-light);
+    }
+
+    /* ========================================
+       Buttons
+       ======================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-lg);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: var(--slate);
+      color: var(--cream);
+    }
+
+    .btn-secondary {
+      background: var(--oat-dark);
+      color: var(--slate);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--slate-light);
+    }
+
+    .btn-accent {
+      background: var(--terracotta);
+      color: var(--cream);
+    }
+
+    /* ========================================
+       Floating Command Button
+       ======================================== */
+    .fab {
+      position: fixed;
+      bottom: calc(80px + var(--space-lg));
+      right: var(--space-lg);
+      width: 56px;
+      height: 56px;
+      background: var(--slate);
+      color: var(--cream);
+      border: none;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+      z-index: 100;
+    }
+
+    .fab:active {
+      transform: scale(0.92);
+    }
+
+    .fab:hover {
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ========================================
+       Bottom Navigation (Gesture-style tabs)
+       ======================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--cream);
+      border-top: 1px solid var(--oat-dark);
+      display: flex;
+      justify-content: space-around;
+      padding: var(--space-sm) 0 calc(var(--space-sm) + env(safe-area-inset-bottom));
+      z-index: 90;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: var(--space-xs) var(--space-md);
+      background: none;
+      border: none;
+      color: var(--slate-muted);
+      cursor: pointer;
+      transition: color 0.15s var(--ease-out);
+      font-family: var(--font-body);
+    }
+
+    .nav-item.active {
+      color: var(--slate);
+    }
+
+    .nav-item svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.5;
+    }
+
+    .nav-label {
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ========================================
+       Forms & Inputs
+       ======================================== */
+    .form-group {
+      margin-bottom: var(--space-md);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      margin-bottom: var(--space-xs);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--slate);
+      background: var(--cream);
+      border: 1px solid var(--oat-dark);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s var(--ease-out);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--slate-light);
+    }
+
+    .form-input::placeholder {
+      color: var(--slate-muted);
+    }
+
+    select.form-input {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a8288' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 40px;
+    }
+
+    /* ========================================
+       Modal
+       ======================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+      animation: fadeIn 0.2s var(--ease-out);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--cream);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      animation: slideUp 0.3s var(--ease-out);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-lg);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--slate-muted);
+      cursor: pointer;
+      padding: var(--space-xs);
+    }
+
+    /* ========================================
+       Empty States
+       ======================================== */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-3xl) var(--space-lg);
+      color: var(--slate-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-md);
+      opacity: 0.5;
+    }
+
+    .empty-state-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--slate-light);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* ========================================
+       Shopping List
+       ======================================== */
+    .shopping-item {
+      display: flex;
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-xs);
+      cursor: pointer;
+      transition: opacity 0.2s var(--ease-out);
+    }
+
+    .shopping-item.checked {
+      opacity: 0.5;
+    }
+
+    .shopping-item.checked .shopping-name {
+      text-decoration: line-through;
+    }
+
+    .shopping-checkbox {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--oat-dark);
+      border-radius: 50%;
+      margin-right: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s var(--ease-out);
+    }
+
+    .shopping-item.checked .shopping-checkbox {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: white;
+    }
+
+    .shopping-name {
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .shopping-qty {
+      font-size: 0.875rem;
+      color: var(--slate-muted);
+    }
+
+    /* ========================================
+       Meal Plan
+       ======================================== */
+    .day-card {
+      margin-bottom: var(--space-lg);
+    }
+
+    .day-header {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--slate-muted);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--oat-dark);
+    }
+
+    .day-header .date {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--slate);
+      display: block;
+    }
+
+    .meal-slot {
+      display: flex;
+      align-items: center;
+      padding: var(--space-sm) var(--space-xs);
+      margin: 0 calc(-1 * var(--space-xs));
+      border-bottom: 1px solid var(--oat);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .meal-slot:last-child {
+      border-bottom: none;
+    }
+
+    .meal-slot:hover {
+      background-color: var(--oat);
+    }
+
+    .meal-slot.has-meal {
+      cursor: grab;
+    }
+
+    .meal-slot.has-meal:active {
+      cursor: grabbing;
+    }
+
+    .meal-slot.selected {
+      background-color: var(--sage-light);
+      box-shadow: 0 0 0 2px var(--sage);
+    }
+
+    .meal-slot.drop-target {
+      background-color: var(--oat-dark);
+      box-shadow: inset 0 0 0 2px var(--sage);
+    }
+
+    .meal-slot.drag-over {
+      background-color: var(--sage-light);
+      box-shadow: inset 0 0 0 2px var(--sage);
+      transform: scale(1.02);
+    }
+
+    .meal-slot.dragging {
+      opacity: 0.5;
+      transform: scale(0.98);
+    }
+
+    .meal-item {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .meal-item[draggable="true"] {
+      cursor: grab;
+    }
+
+    .meal-item[draggable="true"]:active {
+      cursor: grabbing;
+    }
+
+    .meal-type {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      width: 70px;
+      flex-shrink: 0;
+    }
+
+    .meal-content {
+      flex: 1;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meal-empty {
+      color: var(--slate-muted);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .meal-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .meal-slot:hover .meal-actions,
+    .meal-slot.selected .meal-actions {
+      opacity: 1;
+    }
+
+    /* Always show on touch devices */
+    @media (hover: none) {
+      .meal-actions {
+        opacity: 1;
+      }
+    }
+
+    .meal-remove-btn {
+      background: none;
+      border: none;
+      color: var(--slate-muted);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: var(--space-xs);
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .meal-remove-btn:hover {
+      background-color: rgba(198, 123, 92, 0.1);
+      color: var(--terracotta);
+    }
+
+    /* Selection hint banner */
+    .selection-hint {
+      background: var(--sage);
+      color: white;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-md);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+
+    .selection-hint.active {
+      display: flex;
+    }
+
+    .selection-hint button {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* ========================================
+       Use Soon Alert Banner
+       ======================================== */
+    .alert-banner {
+      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-light));
+      color: white;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .alert-banner h4 {
+      color: white;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .alert-banner p {
+      font-size: 0.8125rem;
+      opacity: 0.9;
+    }
+
+    /* ========================================
+       Recipe Detail View
+       ======================================== */
+    .recipe-detail {
+      padding: var(--space-lg);
+    }
+
+    .recipe-detail h2 {
+      margin-bottom: var(--space-xs);
+    }
+
+    .recipe-detail .description {
+      color: var(--slate-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    .recipe-section {
+      margin-bottom: var(--space-xl);
+    }
+
+    .recipe-section h4 {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      margin-bottom: var(--space-md);
+    }
+
+    .ingredient-check {
+      display: flex;
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--oat);
+    }
+
+    .ingredient-check:last-child {
+      border-bottom: none;
+    }
+
+    .ingredient-check .check-icon {
+      width: 20px;
+      height: 20px;
+      margin-right: var(--space-sm);
+      color: var(--sage);
+    }
+
+    .ingredient-check.missing .check-icon {
+      color: var(--terracotta);
+    }
+
+    .instruction-step {
+      display: flex;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .step-number {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--slate-muted);
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      padding-top: 4px;
+    }
+
+    /* ========================================
+       Loading
+       ======================================== */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-3xl);
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 2px solid var(--oat-dark);
+      border-top-color: var(--slate);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========================================
+       Photo Upload
+       ======================================== */
+    .photo-upload-area {
+      background: var(--oat);
+      border: 2px dashed var(--oat-dark);
+      border-radius: var(--radius-md);
+      padding: var(--space-2xl);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+    }
+
+    .photo-upload-area:hover {
+      border-color: var(--slate-muted);
+      background: var(--oat-dark);
+    }
+
+    .photo-upload-area.has-image {
+      padding: 0;
+      border-style: solid;
+      border-color: var(--sage);
+    }
+
+    .detected-item {
+      display: flex;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .detected-item-check {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--sage);
+      border-radius: 4px;
+      margin-right: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sage);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .detected-item-check.checked {
+      background: var(--sage);
+      color: white;
+    }
+
+    .detected-item-info {
+      flex: 1;
+    }
+
+    .detected-item-name {
+      font-weight: 500;
+    }
+
+    .detected-item-meta {
+      font-size: 0.75rem;
+      color: var(--slate-muted);
+    }
+
+    .detected-item-status {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .detected-item-status.new {
+      background: rgba(139, 154, 109, 0.15);
+      color: var(--sage);
+    }
+
+    .detected-item-status.update {
+      background: rgba(198, 123, 92, 0.15);
+      color: var(--terracotta);
+    }
+
+    /* ========================================
+       Favorite Star
+       ======================================== */
+    .favorite-btn {
+      position: absolute;
+      top: var(--space-md);
+      right: var(--space-md);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--oat-dark);
+      transition: color 0.2s var(--ease-out), transform 0.15s var(--ease-out);
+      z-index: 1;
+    }
+
+    .favorite-btn:hover {
+      color: var(--terracotta-light);
+      transform: scale(1.1);
+    }
+
+    .favorite-btn.active {
+      color: var(--terracotta);
+    }
+
+    .favorite-btn svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 2;
+    }
+
+    .recipe-card {
+      position: relative;
+    }
+
+    .favorite-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      background: rgba(198, 123, 92, 0.15);
+      color: var(--terracotta);
+      border-radius: 10px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      margin-left: var(--space-xs);
+    }
+
+    /* ========================================
+       Utilities
+       ======================================== */
+    .hidden { display: none !important; }
+    .text-center { text-align: center; }
+    .mb-0 { margin-bottom: 0; }
+    .mt-lg { margin-top: var(--space-lg); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>Mise</h1>
+    </header>
+
+    <!-- Dashboard View -->
+    <div id="view-dashboard" class="view active">
+      <div id="dashboard-content">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Larder (Inventory) View -->
+    <div id="view-larder" class="view">
+      <div class="section">
+        <div class="section-header">
+          <h2>The Larder</h2>
+          <div style="display: flex; gap: var(--space-sm); align-items: center;">
+            <button id="scan-photo-btn" class="btn btn-secondary" style="padding: 8px 12px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              Scan
+            </button>
+            <select id="filter-category" class="form-input" style="width: auto; padding: 8px 32px 8px 12px;">
+              <option value="">All</option>
+            </select>
+          </div>
+        </div>
+        <div id="ingredient-list" class="ingredient-list">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recipes View -->
+    <div id="view-recipes" class="view">
+      <div class="section">
+        <div class="section-header">
+          <h2>The Chef</h2>
+        </div>
+        <p class="body-small mb-0" style="margin-bottom: var(--space-lg);">Recipes ranked by what you have on hand.</p>
+        <div id="recipe-list">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Meal Plan View -->
+    <div id="view-plan" class="view">
+      <div class="section">
+        <div class="section-header">
+          <h2>The Ritual</h2>
+        </div>
+        <div id="meal-selection-hint" class="selection-hint">
+          <span>Tap a slot to move the meal</span>
+          <button onclick="cancelMealSelection()">Cancel</button>
+        </div>
+        <div id="meal-plan-content">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shopping List View -->
+    <div id="view-shopping" class="view">
+      <div class="section">
+        <div class="section-header">
+          <h2>The List</h2>
+          <button id="clear-checked" class="btn btn-ghost body-small">Clear checked</button>
+        </div>
+        <div id="shopping-list">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button id="fab" class="fab">+</button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M9 22V12h6v10"/></svg>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" data-view="larder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nav-label">Larder</span>
+      </button>
+      <button class="nav-item" data-view="recipes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <span class="nav-label">Chef</span>
+      </button>
+      <button class="nav-item" data-view="plan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span class="nav-label">Plan</span>
+      </button>
+      <button class="nav-item" data-view="shopping">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+        <span class="nav-label">List</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add Ingredient Modal -->
+  <div id="modal-add-ingredient" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Add to Larder</h3>
+        <button class="modal-close" onclick="closeModal('modal-add-ingredient')">&times;</button>
+      </div>
+      <form id="form-add-ingredient">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" name="name" class="form-input" placeholder="e.g., Whole Milk" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select name="category_id" class="form-input" id="ingredient-category-select">
+            <option value="">Select category</option>
+          </select>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+          <div class="form-group">
+            <label class="form-label">Quantity</label>
+            <input type="number" name="quantity" class="form-input" placeholder="1" step="0.1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Unit</label>
+            <select name="unit" class="form-input">
+              <option value="count">count</option>
+              <option value="lb">lb</option>
+              <option value="oz">oz</option>
+              <option value="gallon">gallon</option>
+              <option value="cup">cup</option>
+              <option value="bag">bag</option>
+              <option value="can">can</option>
+              <option value="bottle">bottle</option>
+              <option value="jar">jar</option>
+              <option value="pack">pack</option>
+              <option value="loaf">loaf</option>
+              <option value="bunch">bunch</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Expiry Date</label>
+          <input type="date" name="expiry_date" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Decay Rate</label>
+          <select name="decay_rate" class="form-input">
+            <option value="fast">Fast (produce, dairy)</option>
+            <option value="medium" selected>Medium</option>
+            <option value="slow">Slow (pantry staples)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-md);">Add to Larder</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add to Shopping List Modal -->
+  <div id="modal-add-shopping" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Add to List</h3>
+        <button class="modal-close" onclick="closeModal('modal-add-shopping')">&times;</button>
+      </div>
+      <form id="form-add-shopping">
+        <div class="form-group">
+          <label class="form-label">Item</label>
+          <input type="text" name="ingredient_name" class="form-input" placeholder="e.g., Milk" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+          <div class="form-group">
+            <label class="form-label">Quantity</label>
+            <input type="number" name="quantity" class="form-input" placeholder="1" step="0.1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Unit</label>
+            <input type="text" name="unit" class="form-input" placeholder="gallon">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-md);">Add to List</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Recipe Detail Modal -->
+  <div id="modal-recipe-detail" class="modal-overlay">
+    <div class="modal" style="max-height: 95vh;">
+      <div class="modal-header">
+        <h3 class="modal-title">Recipe</h3>
+        <button class="modal-close" onclick="closeModal('modal-recipe-detail')">&times;</button>
+      </div>
+      <div id="recipe-detail-content" class="recipe-detail">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Scan Modal -->
+  <div id="modal-photo-scan" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Scan Your Larder</h3>
+        <button class="modal-close" onclick="closeModal('modal-photo-scan')">&times;</button>
+      </div>
+      <div id="photo-scan-content">
+        <p class="body-small" style="margin-bottom: var(--space-lg); text-align: center;">
+          Take or upload a photo of your fridge, pantry, or groceries. We'll identify ingredients and update your inventory.
+        </p>
+
+        <div class="photo-upload-area" id="photo-upload-area">
+          <input type="file" id="photo-input" accept="image/*" capture="environment" style="display: none;">
+          <div class="upload-placeholder" id="upload-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--slate-muted);">
+              <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <p style="margin-top: var(--space-sm); color: var(--slate-muted);">Tap to take or select a photo</p>
+          </div>
+          <img id="photo-preview" style="display: none; width: 100%; border-radius: var(--radius-md);">
+        </div>
+
+        <div id="scan-results" style="display: none; margin-top: var(--space-lg);">
+          <h4 style="font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate-muted); margin-bottom: var(--space-md);">Detected Ingredients</h4>
+          <div id="detected-ingredients"></div>
+        </div>
+
+        <div id="scan-actions" style="display: none; margin-top: var(--space-lg);">
+          <button id="confirm-scan-btn" class="btn btn-primary" style="width: 100%;">Update Larder</button>
+          <button id="rescan-btn" class="btn btn-ghost" style="width: 100%; margin-top: var(--space-sm);">Scan Again</button>
+        </div>
+
+        <div id="scan-loading" style="display: none;">
+          <div class="loading"><div class="spinner"></div></div>
+          <p class="body-small text-center" style="margin-top: var(--space-sm);">Analyzing your photo...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // State & Config
+    // ============================================
+    const API = '/api';
+    let currentView = 'dashboard';
+    let categories = [];
+    let inventory = [];
+
+    // ============================================
+    // API Helpers
+    // ============================================
+    async function api(endpoint, options = {}) {
+      const res = await fetch(`${API}${endpoint}`, {
+        headers: { 'Content-Type': 'application/json' },
+        ...options,
+        body: options.body ? JSON.stringify(options.body) : undefined
+      });
+      if (!res.ok) throw new Error(`API Error: ${res.status}`);
+      if (res.status === 204) return null;
+      return res.json();
+    }
+
+    // ============================================
+    // Navigation
+    // ============================================
+    function switchView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+      document.getElementById(`view-${viewName}`).classList.add('active');
+      document.querySelector(`[data-view="${viewName}"]`).classList.add('active');
+
+      currentView = viewName;
+      loadViewData(viewName);
+      updateFab(viewName);
+    }
+
+    function updateFab(viewName) {
+      const fab = document.getElementById('fab');
+      if (viewName === 'larder' || viewName === 'shopping') {
+        fab.classList.remove('hidden');
+      } else {
+        fab.classList.add('hidden');
+      }
+    }
+
+    // ============================================
+    // Dashboard
+    // ============================================
+    async function loadDashboard() {
+      const data = await api('/dashboard');
+      const container = document.getElementById('dashboard-content');
+
+      let useSoonHtml = '';
+      if (data.use_soon.length > 0) {
+        const items = data.use_soon.slice(0, 3).map(i => i.name).join(', ');
+        useSoonHtml = `
+          <div class="alert-banner">
+            <h4>Use Soon</h4>
+            <p>${items}${data.use_soon.length > 3 ? ` + ${data.use_soon.length - 3} more` : ''}</p>
+          </div>
+        `;
+      }
+
+      const suggestedHtml = data.suggested_recipes.map(r => `
+        <div class="recipe-card" onclick="showRecipeDetail(${r.id})">
+          <div class="recipe-title">${r.title}</div>
+          <div class="recipe-meta">
+            <span>${r.total_time || r.prep_time + r.cook_time || '?'} min</span>
+            <span>${r.servings} servings</span>
+          </div>
+          <div class="recipe-coverage">
+            <div class="coverage-bar">
+              <div class="coverage-fill ${r.coverage_score < 50 ? 'low' : r.coverage_score < 80 ? 'medium' : ''}" style="width: ${r.coverage_score}%"></div>
+            </div>
+            <span class="coverage-text">${r.coverage_score}%</span>
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        ${useSoonHtml}
+        <div class="stats-grid">
+          <div class="stat-card success">
+            <div class="stat-value">${data.stats.inventory.fresh || 0}</div>
+            <div class="stat-label">Fresh</div>
+          </div>
+          <div class="stat-card ${data.stats.inventory.use_soon > 0 ? 'alert' : ''}">
+            <div class="stat-value">${data.stats.inventory.use_soon || 0}</div>
+            <div class="stat-label">Use Soon</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">${data.stats.recipes || 0}</div>
+            <div class="stat-label">Recipes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">${data.stats.shopping_items || 0}</div>
+            <div class="stat-label">To Buy</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <h3>Tonight's Suggestions</h3>
+          </div>
+          ${suggestedHtml || '<div class="empty-state"><p>Add ingredients to get recipe suggestions</p></div>'}
+        </div>
+      `;
+    }
+
+    // ============================================
+    // Larder (Inventory)
+    // ============================================
+    async function loadLarder() {
+      const [ingredientsData, categoriesData] = await Promise.all([
+        api('/ingredients'),
+        api('/categories')
+      ]);
+
+      inventory = ingredientsData;
+      categories = categoriesData;
+
+      // Populate category filter
+      const filterSelect = document.getElementById('filter-category');
+      const categorySelect = document.getElementById('ingredient-category-select');
+
+      filterSelect.innerHTML = '<option value="">All</option>' +
+        categories.map(c => `<option value="${c.id}">${c.icon || ''} ${c.name}</option>`).join('');
+
+      categorySelect.innerHTML = '<option value="">Select category</option>' +
+        categories.map(c => `<option value="${c.id}">${c.icon || ''} ${c.name}</option>`).join('');
+
+      renderIngredients(inventory);
+    }
+
+    function renderIngredients(items) {
+      const container = document.getElementById('ingredient-list');
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🫙</div>
+            <div class="empty-state-title">Your larder is empty</div>
+            <p class="body-small">Tap + to add your first ingredient</p>
+          </div>
+        `;
+        return;
+      }
+
+      const getCategoryIcon = (catName) => {
+        const cat = categories.find(c => c.name === catName);
+        return cat?.icon || '📦';
+      };
+
+      container.innerHTML = items.map(item => `
+        <div class="ingredient-item" data-id="${item.id}">
+          <div class="ingredient-icon">${getCategoryIcon(item.category_name)}</div>
+          <div class="ingredient-info">
+            <div class="ingredient-name">${item.name}</div>
+            <div class="ingredient-meta">${item.quantity} ${item.unit}</div>
+          </div>
+          <span class="ingredient-status status-${item.status}">${item.status.replace('_', ' ')}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('filter-category').addEventListener('change', (e) => {
+      const categoryId = e.target.value;
+      if (categoryId) {
+        renderIngredients(inventory.filter(i => i.category_id == categoryId));
+      } else {
+        renderIngredients(inventory);
+      }
+    });
+
+    // ============================================
+    // Recipes
+    // ============================================
+    async function loadRecipes() {
+      const recipes = await api('/recipes/suggestions');
+      const container = document.getElementById('recipe-list');
+
+      if (recipes.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📖</div>
+            <div class="empty-state-title">No recipes yet</div>
+            <p class="body-small">Recipes will appear here</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Filter to show recipes with >50% coverage
+      const filteredRecipes = recipes.filter(r => r.coverage_score >= 50);
+
+      container.innerHTML = filteredRecipes.map(r => `
+        <div class="recipe-card" onclick="showRecipeDetail(${r.id})">
+          <button class="favorite-btn ${r.favorited ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite(${r.id})" title="${r.favorited ? 'Remove from favorites' : 'Add to favorites'}">
+            <svg viewBox="0 0 24 24" fill="${r.favorited ? 'currentColor' : 'none'}" stroke="currentColor">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </button>
+          <div class="recipe-title">
+            ${r.title}
+            ${r.favorited ? '<span class="favorite-badge">★ Favorite</span>' : ''}
+          </div>
+          <div class="recipe-description">${r.description || ''}</div>
+          <div class="recipe-meta">
+            <span>${r.total_time || '?'} min</span>
+            <span>${r.servings} servings</span>
+            ${r.missing_count > 0 ? `<span style="color: var(--terracotta)">Missing ${r.missing_count}</span>` : ''}
+          </div>
+          <div class="recipe-coverage">
+            <div class="coverage-bar">
+              <div class="coverage-fill ${r.coverage_score < 50 ? 'low' : r.coverage_score < 80 ? 'medium' : ''}" style="width: ${r.coverage_score}%"></div>
+            </div>
+            <span class="coverage-text">${r.coverage_score}%</span>
+          </div>
+          <div class="tags mt-lg">
+            ${(r.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      if (filteredRecipes.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🥗</div>
+            <div class="empty-state-title">Low on ingredients</div>
+            <p class="body-small">Add more items to your larder to see recipe suggestions</p>
+          </div>
+        `;
+      }
+    }
+
+    async function toggleFavorite(id) {
+      await api(`/recipes/${id}/favorite`, { method: 'POST' });
+      loadRecipes();
+    }
+
+    async function showRecipeDetail(id) {
+      openModal('modal-recipe-detail');
+      const container = document.getElementById('recipe-detail-content');
+      container.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+      const recipe = await api(`/recipes/${id}`);
+      const inventoryNames = new Set(inventory.map(i => i.name.toLowerCase()));
+
+      const ingredientsList = (recipe.ingredients || []).map(ing => {
+        const name = ing.ingredient_name.toLowerCase();
+        const have = [...inventoryNames].some(inv => inv.includes(name) || name.includes(inv));
+        return `
+          <div class="ingredient-check ${have ? '' : 'missing'}">
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              ${have ? '<path d="M20 6L9 17l-5-5"/>' : '<path d="M18 6L6 18M6 6l12 12"/>'}
+            </svg>
+            <span>${ing.amount || ''} ${ing.unit || ''} ${ing.ingredient_name}</span>
+          </div>
+        `;
+      }).join('');
+
+      const instructions = (recipe.instructions || []).map((step, i) => `
+        <div class="instruction-step">
+          <span class="step-number">${i + 1}.</span>
+          <span class="step-text">${step}</span>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <h2>${recipe.title}</h2>
+        <p class="description">${recipe.description || ''}</p>
+        <div class="recipe-meta" style="margin-bottom: var(--space-xl);">
+          <span>Prep: ${recipe.prep_time || '?'} min</span>
+          <span>Cook: ${recipe.cook_time || '?'} min</span>
+          <span>Serves ${recipe.servings}</span>
+        </div>
+
+        <div class="recipe-section">
+          <h4>Ingredients</h4>
+          ${ingredientsList || '<p class="body-small">No ingredients listed</p>'}
+        </div>
+
+        <div class="recipe-section">
+          <h4>Instructions</h4>
+          ${instructions || '<p class="body-small">No instructions</p>'}
+        </div>
+
+        <button class="btn btn-accent" style="width: 100%;" onclick="addToMealPlan(${recipe.id})">Add to Meal Plan</button>
+      `;
+    }
+
+    // ============================================
+    // Meal Plan with Drag & Drop / Tap to Move
+    // ============================================
+    let selectedMeal = null; // { id, date, type, title }
+    let draggedMeal = null;
+
+    async function loadMealPlan() {
+      const today = new Date();
+      const dates = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(today);
+        d.setDate(d.getDate() + i);
+        dates.push(d);
+      }
+
+      const start = dates[0].toISOString().split('T')[0];
+      const end = dates[6].toISOString().split('T')[0];
+
+      const meals = await api(`/meal-plan?start=${start}&end=${end}`);
+      const container = document.getElementById('meal-plan-content');
+
+      const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      container.innerHTML = dates.map(date => {
+        const dateStr = date.toISOString().split('T')[0];
+        const dayMeals = meals.filter(m => m.planned_date === dateStr);
+        const isToday = dateStr === today.toISOString().split('T')[0];
+
+        const renderSlot = (type) => {
+          const meal = dayMeals.find(m => m.meal_type === type);
+          const hasMeal = !!meal;
+          const isSelected = selectedMeal && selectedMeal.id === meal?.id;
+
+          if (hasMeal) {
+            return `
+              <div class="meal-slot has-meal ${isSelected ? 'selected' : ''}"
+                   data-date="${dateStr}" data-type="${type}" data-meal-id="${meal.id}"
+                   draggable="true"
+                   onclick="handleMealSlotClick(event, ${meal.id}, '${dateStr}', '${type}', '${meal.recipe_title.replace(/'/g, "\\'")}')"
+                   ondragstart="handleDragStart(event, ${meal.id}, '${dateStr}', '${type}')"
+                   ondragend="handleDragEnd(event)"
+                   ondragover="handleDragOver(event)"
+                   ondragleave="handleDragLeave(event)"
+                   ondrop="handleDrop(event, '${dateStr}', '${type}')">
+                <span class="meal-type">${type.charAt(0).toUpperCase() + type.slice(1)}</span>
+                <span class="meal-content">${meal.recipe_title}</span>
+                <div class="meal-actions">
+                  <button class="meal-remove-btn" onclick="event.stopPropagation(); removeMealPlan(${meal.id})" title="Remove">×</button>
+                </div>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="meal-slot ${selectedMeal ? 'drop-target' : ''}"
+                   data-date="${dateStr}" data-type="${type}"
+                   onclick="handleEmptySlotClick(event, '${dateStr}', '${type}')"
+                   ondragover="handleDragOver(event)"
+                   ondragleave="handleDragLeave(event)"
+                   ondrop="handleDrop(event, '${dateStr}', '${type}')">
+                <span class="meal-type">${type.charAt(0).toUpperCase() + type.slice(1)}</span>
+                <span class="meal-content meal-empty">—</span>
+              </div>
+            `;
+          }
+        };
+
+        return `
+          <div class="day-card">
+            <div class="day-header">
+              <span class="date">${isToday ? 'Today' : dayNames[date.getDay()]}</span>
+              ${monthNames[date.getMonth()]} ${date.getDate()}
+            </div>
+            ${renderSlot('breakfast')}
+            ${renderSlot('lunch')}
+            ${renderSlot('dinner')}
+          </div>
+        `;
+      }).join('');
+
+      updateSelectionHint();
+    }
+
+    function updateSelectionHint() {
+      const hint = document.getElementById('meal-selection-hint');
+      if (selectedMeal) {
+        hint.classList.add('active');
+        hint.querySelector('span').textContent = `Moving "${selectedMeal.title}" — tap a slot`;
+      } else {
+        hint.classList.remove('active');
+      }
+    }
+
+    function cancelMealSelection() {
+      selectedMeal = null;
+      loadMealPlan();
+    }
+
+    // Tap/click handlers
+    function handleMealSlotClick(event, mealId, date, type, title) {
+      event.preventDefault();
+
+      if (selectedMeal) {
+        // If clicking same meal, deselect
+        if (selectedMeal.id === mealId) {
+          selectedMeal = null;
+          loadMealPlan();
+          return;
+        }
+        // Otherwise, swap with selected meal
+        moveMealToSlot(selectedMeal.id, date, type);
+      } else {
+        // Select this meal
+        selectedMeal = { id: mealId, date, type, title };
+        loadMealPlan();
+      }
+    }
+
+    function handleEmptySlotClick(event, date, type) {
+      event.preventDefault();
+
+      if (selectedMeal) {
+        moveMealToSlot(selectedMeal.id, date, type);
+      }
+    }
+
+    async function moveMealToSlot(mealId, newDate, newType) {
+      await api(`/meal-plan/${mealId}`, {
+        method: 'PUT',
+        body: { planned_date: newDate, meal_type: newType }
+      });
+      selectedMeal = null;
+      loadMealPlan();
+    }
+
+    // Drag and drop handlers (desktop)
+    function handleDragStart(event, mealId, date, type) {
+      draggedMeal = { id: mealId, date, type };
+      event.target.classList.add('dragging');
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', mealId);
+
+      // Highlight drop targets after a brief delay
+      setTimeout(() => {
+        document.querySelectorAll('.meal-slot:not(.dragging)').forEach(slot => {
+          slot.classList.add('drop-target');
+        });
+      }, 0);
+    }
+
+    function handleDragEnd(event) {
+      event.target.classList.remove('dragging');
+      document.querySelectorAll('.meal-slot').forEach(slot => {
+        slot.classList.remove('drop-target', 'drag-over');
+      });
+      draggedMeal = null;
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      event.currentTarget.classList.add('drag-over');
+    }
+
+    function handleDragLeave(event) {
+      event.currentTarget.classList.remove('drag-over');
+    }
+
+    async function handleDrop(event, date, type) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('drag-over', 'drop-target');
+
+      if (draggedMeal) {
+        await moveMealToSlot(draggedMeal.id, date, type);
+      }
+    }
+
+    async function addToMealPlan(recipeId) {
+      const today = new Date().toISOString().split('T')[0];
+
+      // Add to meal plan
+      await api('/meal-plan', {
+        method: 'POST',
+        body: { recipe_id: recipeId, meal_type: 'dinner', planned_date: today }
+      });
+
+      // Get recipe details to find missing ingredients
+      const recipe = await api(`/recipes/${recipeId}`);
+      const inventory = await api('/ingredients');
+      const inventoryNames = new Set(inventory.map(i => i.name.toLowerCase()));
+
+      // Find missing ingredients and add to shopping list
+      if (recipe.ingredients) {
+        for (const ing of recipe.ingredients) {
+          const name = ing.ingredient_name.toLowerCase();
+          const found = [...inventoryNames].some(inv => inv.includes(name) || name.includes(inv));
+
+          if (!found) {
+            // Add to shopping list
+            await api('/shopping-list', {
+              method: 'POST',
+              body: {
+                ingredient_name: ing.ingredient_name,
+                quantity: ing.amount,
+                unit: ing.unit,
+                added_from: 'recipe',
+                recipe_id: recipeId
+              }
+            });
+          }
+        }
+      }
+
+      closeModal('modal-recipe-detail');
+      switchView('plan');
+    }
+
+    async function removeMealPlan(id) {
+      await api(`/meal-plan/${id}`, { method: 'DELETE' });
+      loadMealPlan();
+    }
+
+    // ============================================
+    // Shopping List
+    // ============================================
+    async function loadShopping() {
+      const items = await api('/shopping-list');
+      const container = document.getElementById('shopping-list');
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">✓</div>
+            <div class="empty-state-title">All done!</div>
+            <p class="body-small">Your shopping list is empty</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <div class="shopping-item ${item.checked ? 'checked' : ''}" data-id="${item.id}" onclick="toggleShoppingItem(${item.id})">
+          <div class="shopping-checkbox">
+            ${item.checked ? '✓' : ''}
+          </div>
+          <span class="shopping-name">${item.ingredient_name}</span>
+          <span class="shopping-qty">${item.quantity || ''} ${item.unit || ''}</span>
+        </div>
+      `).join('');
+    }
+
+    async function toggleShoppingItem(id) {
+      await api(`/shopping-list/${id}/toggle`, { method: 'PUT' });
+      loadShopping();
+    }
+
+    document.getElementById('clear-checked').addEventListener('click', async () => {
+      await api('/shopping-list/clear-checked', { method: 'POST' });
+      loadShopping();
+    });
+
+    // ============================================
+    // Modals
+    // ============================================
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    // Close modal on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          overlay.classList.remove('active');
+        }
+      });
+    });
+
+    // ============================================
+    // Forms
+    // ============================================
+    document.getElementById('form-add-ingredient').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+      data.quantity = parseFloat(data.quantity) || 1;
+      data.category_id = data.category_id ? parseInt(data.category_id) : null;
+
+      await api('/ingredients', { method: 'POST', body: data });
+      e.target.reset();
+      closeModal('modal-add-ingredient');
+      loadLarder();
+    });
+
+    document.getElementById('form-add-shopping').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+      data.quantity = parseFloat(data.quantity) || null;
+
+      await api('/shopping-list', { method: 'POST', body: data });
+      e.target.reset();
+      closeModal('modal-add-shopping');
+      loadShopping();
+    });
+
+    // ============================================
+    // FAB Action
+    // ============================================
+    document.getElementById('fab').addEventListener('click', () => {
+      if (currentView === 'larder') {
+        openModal('modal-add-ingredient');
+      } else if (currentView === 'shopping') {
+        openModal('modal-add-shopping');
+      }
+    });
+
+    // ============================================
+    // Photo Scan Feature
+    // ============================================
+    let detectedIngredients = [];
+
+    document.getElementById('scan-photo-btn').addEventListener('click', () => {
+      resetPhotoScan();
+      openModal('modal-photo-scan');
+    });
+
+    document.getElementById('photo-upload-area').addEventListener('click', () => {
+      document.getElementById('photo-input').click();
+    });
+
+    document.getElementById('photo-input').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      // Show preview
+      const preview = document.getElementById('photo-preview');
+      const placeholder = document.getElementById('upload-placeholder');
+      const uploadArea = document.getElementById('photo-upload-area');
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        placeholder.style.display = 'none';
+        uploadArea.classList.add('has-image');
+      };
+      reader.readAsDataURL(file);
+
+      // Show loading
+      document.getElementById('scan-loading').style.display = 'block';
+      document.getElementById('scan-results').style.display = 'none';
+      document.getElementById('scan-actions').style.display = 'none';
+
+      // Send to API
+      try {
+        const formData = new FormData();
+        formData.append('photo', file);
+
+        const res = await fetch('/api/inventory/scan', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!res.ok) throw new Error('Scan failed');
+
+        const data = await res.json();
+        detectedIngredients = data.ingredients.map(ing => ({ ...ing, selected: true }));
+        renderDetectedIngredients();
+
+        document.getElementById('scan-loading').style.display = 'none';
+        document.getElementById('scan-results').style.display = 'block';
+        document.getElementById('scan-actions').style.display = 'block';
+      } catch (err) {
+        console.error('Scan error:', err);
+        document.getElementById('scan-loading').style.display = 'none';
+        alert('Failed to analyze photo. Please try again.');
+      }
+    });
+
+    function renderDetectedIngredients() {
+      const container = document.getElementById('detected-ingredients');
+      container.innerHTML = detectedIngredients.map((ing, idx) => `
+        <div class="detected-item">
+          <div class="detected-item-check ${ing.selected ? 'checked' : ''}" onclick="toggleDetectedItem(${idx})">
+            ${ing.selected ? '✓' : ''}
+          </div>
+          <div class="detected-item-info">
+            <div class="detected-item-name">${ing.name}</div>
+            <div class="detected-item-meta">${ing.quantity || 1} ${ing.unit || 'count'} • ${ing.category || 'Unknown'}</div>
+          </div>
+          <span class="detected-item-status ${ing.is_new ? 'new' : 'update'}">${ing.is_new ? 'New' : 'Update'}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleDetectedItem(idx) {
+      detectedIngredients[idx].selected = !detectedIngredients[idx].selected;
+      renderDetectedIngredients();
+    }
+
+    document.getElementById('confirm-scan-btn').addEventListener('click', async () => {
+      const selected = detectedIngredients.filter(ing => ing.selected);
+      if (selected.length === 0) {
+        closeModal('modal-photo-scan');
+        return;
+      }
+
+      try {
+        await api('/inventory/update-from-scan', {
+          method: 'POST',
+          body: { ingredients: selected }
+        });
+
+        closeModal('modal-photo-scan');
+        loadLarder();
+      } catch (err) {
+        console.error('Update error:', err);
+        alert('Failed to update inventory. Please try again.');
+      }
+    });
+
+    document.getElementById('rescan-btn').addEventListener('click', () => {
+      resetPhotoScan();
+    });
+
+    function resetPhotoScan() {
+      document.getElementById('photo-input').value = '';
+      document.getElementById('photo-preview').style.display = 'none';
+      document.getElementById('photo-preview').src = '';
+      document.getElementById('upload-placeholder').style.display = 'block';
+      document.getElementById('photo-upload-area').classList.remove('has-image');
+      document.getElementById('scan-loading').style.display = 'none';
+      document.getElementById('scan-results').style.display = 'none';
+      document.getElementById('scan-actions').style.display = 'none';
+      detectedIngredients = [];
+    }
+
+    // ============================================
+    // View Loading
+    // ============================================
+    async function loadViewData(view) {
+      try {
+        switch (view) {
+          case 'dashboard': await loadDashboard(); break;
+          case 'larder': await loadLarder(); break;
+          case 'recipes': await loadRecipes(); break;
+          case 'plan': await loadMealPlan(); break;
+          case 'shopping': await loadShopping(); break;
+        }
+      } catch (err) {
+        console.error('Error loading view:', err);
+      }
+    }
+
+    // ============================================
+    // Init
+    // ============================================
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => switchView(item.dataset.view));
+    });
+
+    // Run decay engine on load
+    api('/decay/run', { method: 'POST' }).catch(() => {});
+
+    // Initial load
+    loadViewData('dashboard');
+    updateFab('dashboard');
+  </script>
+</body>
+</html>
